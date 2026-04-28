@@ -1,0 +1,23 @@
+name: Diabetes MLOps Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  ml-pipeline:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Data preparation
+        run: echo "Préparation des données..."
+
+      - name: Training
+        run: echo "Entraînement du modèle..."
+
+      - name: Evaluation
+        run: echo "Évaluation du modèle..."
