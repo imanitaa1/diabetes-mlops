@@ -1,22 +1,43 @@
-name: Diabetes MLOps Pipeline
+name: Pipeline MLOps Diabète
 
 on:
   push:
-    branches: [ main ]
+    branches:
+      - main
+      - master
 
 jobs:
-  ml-pipeline:
+  data_preparation:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Récupérer le code
-        uses: actions/checkout@v4
+      - name: Checkout du code
+        uses: actions/checkout@v3
+      - name: Simulation de la préparation des données
+        run: |
+          echo "Vérification de la qualité des données patients..."
+          echo "Nettoyage et normalisation terminés."
+          sleep 2
 
-      - name: Data preparation
-        run: echo "Préparation des données..."
+  training:
+    runs-on: ubuntu-latest
+    needs: data_preparation # Attend que les données soient prêtes
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@v3
+      - name: Simulation de l'entraînement du modèle
+        run: |
+          echo "Entraînement du modèle de prédiction du diabète..."
+          echo "Modèle sauvegardé dans le dossier models/"
+          sleep 2
 
-      - name: Training
-        run: echo "Entraînement du modèle..."
-
-      - name: Evaluation
-        run: echo "Évaluation du modèle..."
+  evaluation:
+    runs-on: ubuntu-latest
+    needs: training # Attend que l'entraînement soit terminé
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@v3
+      - name: Simulation de l'évaluation
+        run: |
+          echo "Évaluation des performances du modèle..."
+          echo "Précision : 92% - Sensibilité : 89%"
+          echo "Modèle validé pour le déploiement."
